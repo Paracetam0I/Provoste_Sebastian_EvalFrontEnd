@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Satisfacción</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="title">Evaluación de Satisfacción</h1>
+        <p class="subtitle">Ingrese el puntaje (1-5) y el peso porcentual para cada criterio.</p>
+
+        <form id="evaluationForm" class="evaluation-form">
+
+<!-- NUEVO: Datos del cliente y sucursal -->
+<div class="client-data">
+    <div class="form-group">
+        <label for="clientName">Nombre del cliente *</label>
+            <input type="text" id="clientName" name="clientName" required placeholder="Ej.
+Juan Pérez">
+    </div>
+    <div class="form-group">
+        <label for="branch">Sucursal visitada *</label>
+        <select id="branch" name="branch" required>
+            <option value="">-- Seleccione --</option>
+            <option value="Sucursal Norte">Sucursal Norte</option>
+            <option value="Sucursal Centro">Sucursal
+                Centro</option>
+            <option value="Sucursal Sur">Sucursal Sur</option>
+        </select>
+    </div>
+</div>
+            
+            <div class="table-wrapper">
+                <table class="criteria-table">
+                    <thead>
+                        <tr>
+                            <th>Criterio</th>
+                            <th>Puntaje (1 a 5)</th>
+                            <th>Peso (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><label for="score1">Puntualidad</label></td>
+                            <td><input type="number" id="score1" name="score1" min="1" max="5" value="5" required></td>
+                            <td><input type="number" id="weight1" name="weight1" min="0" max="100" value="15" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="score2">Trabajo en equipo</label></td>
+                            <td><input type="number" id="score2" name="score2" min="1" max="5" value="4" required></td>
+                            <td><input type="number" id="weight2" name="weight2" min="0" max="100" value="20" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="score3">Calidad del trabajo</label></td>
+                            <td><input type="number" id="score3" name="score3" min="1" max="5" value="1" required></td>
+                            <td><input type="number" id="weight3" name="weight3" min="0" max="100" value="30" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="score4">Productividad</label></td>
+                            <td><input type="number" id="score4" name="score4" min="1" max="5" value="2" required></td>
+                            <td><input type="number" id="weight4" name="weight4" min="0" max="100" value="25" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="score5">Iniciativa</label></td>
+                            <td><input type="number" id="score5" name="score5" min="1" max="5" value="5" required></td>
+                            <td><input type="number" id="weight5" name="weight5" min="0" max="100" value="10" required></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td><strong>Suma de pesos</strong></td>
+                            <td></td>
+                            <td><span id="totalWeight" class="total-weight">100 %</span></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <button type="submit" id="calculateBtn" class="calculate-btn">Calcular evaluación</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

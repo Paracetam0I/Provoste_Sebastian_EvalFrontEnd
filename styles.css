@@ -1,0 +1,275 @@
+/* ===== Variables CSS ===== */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --accent-hover: #2980b9;
+    --bg-color: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --text-light: #5a6c7d;
+    --border-color: #dce3ea;
+    --input-bg: #f8fafc;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: 0.2s ease;
+}
+
+/* ===== Reset y estilos base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* ===== Contenedor principal ===== */
+.container {
+    width: 100%;
+    max-width: 750px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 2.5rem 2rem;
+}
+
+/* ===== Títulos ===== */
+.title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.3px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* ===== Tabla ===== */
+.table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.criteria-table thead th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.criteria-table thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.criteria-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.criteria-table tbody td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.criteria-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.criteria-table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.criteria-table tbody tr:hover {
+    background-color: #f8fafd;
+}
+
+/* Celdas de criterio (primera columna) */
+.criteria-table tbody td:first-child {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.criteria-table tbody td:first-child label {
+    cursor: pointer;
+}
+
+/* ===== Inputs ===== */
+.criteria-table input[type="number"] {
+    width: 90px;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    text-align: center;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.criteria-table input[type="number"]::-webkit-outer-spin-button,
+.criteria-table input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+    height: 28px;
+}
+
+.criteria-table input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    background-color: #fff;
+}
+
+.criteria-table input[type="number"]:invalid {
+    border-color: #e74c3c;
+    background-color: #fef9f9;
+}
+
+/* ===== Pie de tabla (suma de pesos) ===== */
+.criteria-table tfoot td {
+    padding: 1rem 1.2rem;
+    background-color: #f1f5f9;
+    font-weight: 600;
+    border-top: 2px solid var(--border-color);
+}
+
+.criteria-table tfoot td:first-child {
+    border-radius: 0 0 0 8px;
+}
+
+.criteria-table tfoot td:last-child {
+    border-radius: 0 0 8px 0;
+    text-align: center;
+}
+
+.total-weight {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: background-color var(--transition);
+}
+
+/* ===== Botón ===== */
+.calculate-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.2px;
+}
+
+.calculate-btn:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 6px 18px rgba(41, 128, 185, 0.3);
+    transform: translateY(-1px);
+}
+
+.calculate-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem 1rem;
+    }
+
+    .title {
+        font-size: 1.4rem;
+    }
+
+    .criteria-table thead th,
+    .criteria-table tbody td,
+    .criteria-table tfoot td {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .criteria-table input[type="number"] {
+        width: 70px;
+        padding: 0.5rem;
+    }
+}
+
+.client-data {
+    display: flex;
+    gap: 1.5rem;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--primary-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--input-bg);
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
